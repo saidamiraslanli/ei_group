@@ -1,0 +1,26 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Regenerable artifacts (rebuilt by scripts/run_pipeline.ps1)
+data/interim/
+data/processed/
+data/summarization/
+data/db/
+models/
+
+# Large binaries
+*.duckdb
+*.parquet
+*.rar
+
+# Assignment / source artifacts (not part of the deliverable)
+_task.txt
+Volve_DDRs/*.docx
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.layout_p*.png

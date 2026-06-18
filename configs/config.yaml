@@ -1,0 +1,37 @@
+# DDR AI System — central config
+paths:
+  raw_pdfs: "Volve_DDRs/PDF_version_1000"
+  interim: "data/interim"        # per-report parsed JSON (sections + raw tables)
+  processed: "data/processed"    # canonical schema JSON
+  db: "data/db/ddr.duckdb"
+  parquet: "data/db/timeseries.parquet"
+  chroma: "data/db/chroma"
+  models: "models"
+  reports: "reports"             # eval tables, metrics
+
+models:
+  embedding: "sentence-transformers/all-MiniLM-L6-v2"
+  zero_shot: "facebook/bart-large-mnli"
+  summarizer_base: "google/flan-t5-base"
+  summarizer_adapter: "models/flan_t5_lora"
+  layout_vision: "microsoft/layoutlmv3-base"   # vision-model task compliance (inference demo)
+
+summarizer:
+  max_input_tokens: 768
+  max_target_tokens: 200
+  held_out_days: 50
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  epochs: 6
+  lr: 0.0005
+  batch_size: 8
+
+anomaly:
+  rolling_window: 5
+  zscore_threshold: 3.0
+  isoforest_contamination: 0.05
+  long_event_hours: 6.0
+  gas_spike_factor: 2.5
+
+null_sentinels: [-999.99, -999, -999.0, 999.99]

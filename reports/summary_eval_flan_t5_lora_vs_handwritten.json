@@ -1,0 +1,7 @@
+{
+  "system": "flan_t5_lora_vs_handwritten",
+  "n": 10,
+  "rougeL": 0.3106,
+  "rouge1": 0.402,
+  "bertscore_f1": 0.8308
+}

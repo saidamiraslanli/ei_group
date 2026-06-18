@@ -1,0 +1,80 @@
+# Three-level event taxonomy.
+# Level 1 (main) + Level 2 (sub) come from the DDR Operations table.
+# Level 3 (domain_tag) is INFERRED from (main, sub, remark) by src/ddr/classify.
+
+# Candidate domain tags (label set for zero-shot / embedding fallback)
+domain_tags:
+  - normal_ops
+  - POOH                       # pull out of hole
+  - RIH                        # run in hole
+  - wash_ream
+  - ZMS_fault
+  - equipment_failure
+  - weather_delay
+  - wireline_log
+  - mud_log
+  - MWD
+  - bridge_plug_set
+  - cement_squeeze
+  - wireline_run
+  - CCL_survey
+  - packer_fluid_displacement
+  - ESD_test
+  - circulating
+  - survey
+  - casing_running
+  - cementing
+  - bop_test
+  - waiting
+
+# Rule layer: regex (case-insensitive) over the remark free-text -> domain_tag.
+# First match wins; order = priority. Falls through to zero-shot if none match.
+remark_rules:
+  - tag: ZMS_fault
+    pattern: '\bZMS\b|zone management|control system|troublesh.*(zms|control)'
+  - tag: MWD
+    pattern: '\bMWD\b|measurement while drilling|mwd transmiss|down ?link|pulse'
+  - tag: wireline_log
+    pattern: 'wire ?line.*log|logging run|run.*log|gamma ray log'
+  - tag: CCL_survey
+    pattern: '\bCCL\b|casing collar'
+  - tag: wireline_run
+    pattern: 'wire ?line run|slickline|run.*wireline'
+  - tag: cement_squeeze
+    pattern: 'cement squeeze|squeeze cement|squeeze job'
+  - tag: bridge_plug_set
+    pattern: 'bridge plug|set.*plug|EZSV|cement retainer'
+  - tag: packer_fluid_displacement
+    pattern: 'packer fluid|displace.*packer|completion fluid displac'
+  - tag: ESD_test
+    pattern: '\bESD\b|emergency shut ?down|esd test'
+  - tag: cementing
+    pattern: '\bcement(ing|ed)?\b|pump.*cement|cmt'
+  - tag: casing_running
+    pattern: 'run.*casing|running casing|run.*liner|casing string'
+  - tag: bop_test
+    pattern: '\bBOP\b|blow ?out preventer|pressure test.*bop'
+  - tag: wash_ream
+    pattern: 'wash.*ream|reaming|back ?ream|ream.*down|ream.*up'
+  - tag: POOH
+    pattern: '\bPOOH\b|pull out of hole|pulling out|pull.*bha|tripping out'
+  - tag: RIH
+    pattern: '\bRIH\b|run in hole|running in|tripping in|trip.*bottom'
+  - tag: weather_delay
+    pattern: 'weather|wait.*wind|heave|storm|waiting on weather|WOW'
+  - tag: mud_log
+    pattern: 'mud log|geolog|cuttings|sample catch'
+  - tag: survey
+    pattern: '\bsurvey\b|gyro|inclination|directional survey'
+  - tag: circulating
+    pattern: 'circulat|bottoms up|hole clean|condition mud'
+  - tag: equipment_failure
+    pattern: 'fail(ed|ure)?|break ?down|malfunction|repair|leak|seal.*fail|pump.*fail'
+  - tag: waiting
+    pattern: 'wait(ing)? on|standby|WOC|wait.*cement'
+
+# Sentinel: which (main, sub) combos are "generic" and most need remark inference
+generic_pairs:
+  - [interruption, other]
+  - [interruption, repair]
+  - [interruption, ok]

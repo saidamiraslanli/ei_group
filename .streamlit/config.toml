@@ -1,0 +1,9 @@
+[server]
+# Streamlit's source watcher walks every transformers submodule and trips on
+# optional torchvision-only image processors, spamming the console. We don't need
+# hot-reload for the demo, so disable the watcher entirely.
+fileWatcherType = "none"
+headless = true
+
+[browser]
+gatherUsageStats = false

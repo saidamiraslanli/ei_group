@@ -1,0 +1,8 @@
+{
+  "system": "builtin_pdf_summary",
+  "n": 50,
+  "rougeL": 0.181,
+  "rouge1": 0.255,
+  "rouge2": 0.0863,
+  "bertscore_f1": 0.7949
+}

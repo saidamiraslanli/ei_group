@@ -1,0 +1,8 @@
+{
+  "system": "flan_t5_lora",
+  "n": 50,
+  "rougeL": 0.8972,
+  "rouge1": 0.9057,
+  "rouge2": 0.8107,
+  "bertscore_f1": 0.9818
+}
